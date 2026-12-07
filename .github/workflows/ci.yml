@@ -18,11 +18,14 @@ jobs:
       matrix:
         python-version: ["3.12", "3.13", "3.14", "3.15"]
     steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
       - name: Check out source
         uses: actions/checkout@v4
         with:
           # Fetch the advertised branch ref on pushes, then pin to the event SHA.
-          # GitHub's raw-SHA fetch can fail for API-created commits.
+          # This repository uses SHA-256 Git objects; the runner must initialize accordingly.
           ref: ${{ github.event_name == 'push' && 'refs/heads/main' || github.sha }}
           fetch-depth: 0
 
