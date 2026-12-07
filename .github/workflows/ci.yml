@@ -20,6 +20,15 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          # Fetch the advertised branch ref on pushes, then pin to the event SHA.
+          # GitHub's raw-SHA fetch can fail for API-created commits.
+          ref: ${{ github.event_name == 'push' && 'refs/heads/main' || github.sha }}
+          fetch-depth: 0
+
+      - name: Pin push checkout to event commit
+        if: github.event_name == 'push'
+        run: git checkout --detach "$GITHUB_SHA"
 
       - name: Set up Python
         uses: actions/setup-python@v5
