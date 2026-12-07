@@ -1,6 +1,6 @@
 # HyperNix Project Template
 
-A reusable foundation for tools, models, agents, services, and applications built on [HyperNix-pip](https://github.com/trail-b1az3r/HyperNix-pip).
+A reusable foundation for tools, models, agents, services, and applications built on [HyperNix-pip](https://github.com/trail-b1az3r/HyperNix-pip). This repository is configured as a GitHub template; use **Use this template** to start a new project.
 
 ## Included
 
