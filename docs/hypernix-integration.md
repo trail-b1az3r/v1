@@ -69,12 +69,14 @@ The upstream model-training guide also documents the one-call recipe:
 ~~~python
 from hypernix.training.instant_pot import brew
 
-result = brew({
-    "model": "Qwen/Qwen2.5-0.5B",
-    "data": "corpus.txt",
-    "steps": 2000,
-    "out": "./my-model",
-})
+result = brew(
+    {
+        "model": "Qwen/Qwen2.5-0.5B",
+        "data": "corpus.txt",
+        "steps": 2000,
+        "out": "./my-model",
+    }
+)
 ~~~
 
 These are examples, not promises that every current release supports every argument unchanged. Confirm the installed version's API and run a small test before using them in a long job.
