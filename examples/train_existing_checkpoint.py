@@ -39,7 +39,9 @@ def main() -> int:
     if args.steps <= 0 or args.batch_size <= 0 or args.context_length <= 0:
         raise SystemExit("steps, batch-size, and context-length must be positive.")
     if args.learning_rate <= 0 or args.grad_clip <= 0 or args.save_every < 0:
-        raise SystemExit("learning-rate and grad-clip must be positive; save-every cannot be negative.")
+        raise SystemExit(
+            "learning-rate and grad-clip must be positive; save-every cannot be negative."
+        )
 
     config = {
         "model_dir": str(args.model_dir),
